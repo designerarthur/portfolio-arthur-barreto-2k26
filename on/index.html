@@ -2859,9 +2859,9 @@ button.mm-row { cursor: pointer; }
       .bb .bb-row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 32px 0 8px; }
       .bb .bb-row-head h3 { margin: 0; font-size: 1.5rem; line-height: 2rem; font-weight: 600; }
       .bb .bb-row-head span { font-size: 0.8125rem; line-height: 1.25rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-muted); }
-      .bb .bb-row { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; margin: 0; padding: 16px 0 40px; list-style: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent 100%); mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent 100%); }
+      .bb .bb-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 16px 0 40px; list-style: none; }
       .bb .bb-row::-webkit-scrollbar { display: none; }
-      .bb .bb-row > li { flex: 0 0 min(288px, 72vw); scroll-snap-align: start; }
+      .bb .bb-row > li { min-width: 0; }
       .bb.bb-js .bb-row > li { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity 0.8s var(--ease), transform 1s var(--bb-spring); }
       .bb.bb-js .bb-row.is-in > li { opacity: 1; transform: none; }
       .bb.bb-js .bb-row.is-in > li:nth-child(2) { transition-delay: 0.08s; }
@@ -2939,18 +2939,20 @@ button.mm-row { cursor: pointer; }
         .bb .bb-copy { padding: 96px 0 40px; max-width: none; }
         .bb .bb-cta { flex-direction: column; width: 100%; }
         .bb .bb-btn { width: 100%; }
-        .bb .bb-row { margin-inline: calc(50% - 50vw); padding-inline: 16px; scroll-padding-inline: 16px; -webkit-mask-image: none; mask-image: none; }
+        .bb .bb-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .bb .bb-tcap { left: 12px; right: 12px; bottom: 10px; }
+        .bb .bb-tcap b { font-size: 0.875rem; line-height: 1.25rem; }
+        .bb .bb-tcap small { font-size: 0.6875rem; letter-spacing: 0.06em; }
       }
       @media (max-width: 480px) {
         .bb .bb-copy h2 { font-size: clamp(2.25rem, 11vw, 2.75rem); }
         .bb .bb-desc { font-size: 1rem; line-height: 1.5rem; }
         .bb .bb-row-head h3 { font-size: 1.25rem; line-height: 1.75rem; }
-        .bb .bb-row > li { flex-basis: 78vw; }
       }
       @media (max-width: 360px) {
         .bb .bb-eyebrow { letter-spacing: 0.1em; }
         .bb .bb-btn { padding: 0 16px; }
-        .bb .bb-row { gap: 12px; }
+        .bb .bb-row { gap: 8px; }
       }
       @media (prefers-reduced-motion: reduce) { .bb .bb-img { transform: none !important; } .bb .bb-copy, .bb .bb-copy > *, .bb .bb-row > li { opacity: 1 !important; transform: none !important; transition: none !important; } .bb a.bb-tile:hover { transform: none; } }
     </style>
@@ -2982,8 +2984,8 @@ button.mm-row { cursor: pointer; }
         <ul class="bb-row" id="bb-row" aria-label="Featured cases">
           <li><a class="bb-tile" href="#case/black-friday"><img src="assets/video/bf-artwalk-poster.jpg" alt="" loading="lazy" decoding="async"><span class="bb-tbadge">Featured</span><span class="bb-tcap"><b>Black Friday 2026 PLP</b><small>Artwalk</small></span></a></li>
           <li><a class="bb-tile" href="/uber"><img src="assets/video/uber-poster.jpg" alt="" loading="lazy" decoding="async"><span class="bb-tcap"><b>Uber Conta</b><small>Banking · 2023</small></span></a></li>
-          <li><a class="bb-tile" href="/filters"><img src="assets/next/filters.jpg" alt="" loading="lazy" decoding="async"><span class="bb-tcap"><b>Filters</b><small>Retail · 2026</small></span></a></li></li>
-          <li><div class="bb-tile is-soon" aria-label="Nike Categories LP, coming soon"><img src="assets/next/categories.jpg" alt="" loading="lazy" decoding="async"><span class="bb-tlock" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></span><span class="bb-tcap"><b>Nike Categories LP</b><small>Soon</small></span></div></li>
+          <li><a class="bb-tile" href="/filters"><img src="assets/next/filters.jpg" alt="" loading="lazy" decoding="async"><span class="bb-tcap"><b>Filters</b><small>Retail · 2026</small></span></a></li>
+          <li><a class="bb-tile" href="#case/magicfeet"><img src="assets/next/categories.jpg" alt="" loading="lazy" decoding="async"><span class="bb-tcap"><b>magicfeet Home</b><small>Retail · 2026</small></span></a></li>
           
         </ul>
       </div>
@@ -3336,44 +3338,6 @@ button.mm-row { cursor: pointer; }
               </div>
               <div class="work-side">
                 <div class="work-cta"><a class="btn-case" href="/filters">View CaseNotify me<svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
-              </div>
-            </div>
-          </article>
-          <article class="work-card reveal is-soon" data-cat="retail" data-brand="Authentic Feet" data-size="half" style="--i:3">
-            <div class="work-preview">
-              <span class="pv-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.3" r="1.1"/><path d="M12 16.4v1.6"/></svg></span>
-              <div class="pv-phone side l" aria-hidden="true">
-                <span class="pv-bar"></span>
-                <div class="pv-viewport"><div class="pv-scroll" style="--end:-38%"><div class="pv-hero"></div><span class="pv-line"></span><span class="pv-line w60"></span><div class="pv-row"><span class="pv-pill on"></span><span class="pv-pill"></span><span class="pv-pill"></span><span class="pv-pill"></span></div><div class="pv-item"><i></i><span><b class="pv-line"></b><b class="pv-line w60"></b></span><em class="pv-pill" style="flex:none;width:32px"></em></div><div class="pv-item"><i></i><span><b class="pv-line"></b><b class="pv-line w60"></b></span><em class="pv-pill" style="flex:none;width:32px"></em></div><div class="pv-item"><i></i><span><b class="pv-line"></b><b class="pv-line w60"></b></span><em class="pv-pill" style="flex:none;width:32px"></em></div><span class="pv-cta"></span></div></div>
-              </div>
-              <div class="pv-phone side r" aria-hidden="true">
-                <span class="pv-bar"></span>
-                <div class="pv-viewport"><div class="pv-scroll" style="--end:-38%"><div class="pv-hero"></div><span class="pv-line"></span><span class="pv-line w60"></span><div class="pv-row"><span class="pv-pill on"></span><span class="pv-pill"></span><span class="pv-pill"></span><span class="pv-pill"></span></div><div class="pv-item"><i></i><span><b class="pv-line"></b><b class="pv-line w60"></b></span><em class="pv-pill" style="flex:none;width:32px"></em></div><div class="pv-item"><i></i><span><b class="pv-line"></b><b class="pv-line w60"></b></span><em class="pv-pill" style="flex:none;width:32px"></em></div><div class="pv-item"><i></i><span><b class="pv-line"></b><b class="pv-line w60"></b></span><em class="pv-pill" style="flex:none;width:32px"></em></div><span class="pv-cta"></span></div></div>
-              </div>
-              <div class="pv-phone" aria-hidden="true">
-                <span class="pv-bar"></span>
-                <div class="pv-viewport"><div class="pv-scroll" style="--end:-38%"><div class="pv-hero"></div><span class="pv-line"></span><span class="pv-line w60"></span><div class="pv-row"><span class="pv-pill on"></span><span class="pv-pill"></span><span class="pv-pill"></span><span class="pv-pill"></span></div><div class="pv-item"><i></i><span><b class="pv-line"></b><b class="pv-line w60"></b></span><em class="pv-pill" style="flex:none;width:32px"></em></div><div class="pv-item"><i></i><span><b class="pv-line"></b><b class="pv-line w60"></b></span><em class="pv-pill" style="flex:none;width:32px"></em></div><div class="pv-item"><i></i><span><b class="pv-line"></b><b class="pv-line w60"></b></span><em class="pv-pill" style="flex:none;width:32px"></em></div><span class="pv-cta"></span></div><span class="pv-tap"></span></div>
-              </div>
-              <div class="pv-ctl">
-                <button class="pv-toggle" type="button" aria-label="Pause walkthrough">
-                  <svg class="i-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
-                  <svg class="i-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11a1 1 0 0 0 1.5.86l9-5.5a1 1 0 0 0 0-1.72l-9-5.5A1 1 0 0 0 4 2.5z"/></svg>
-                </button>
-                <span class="pv-track" aria-hidden="true"><span class="pv-progress"></span></span>
-              </div>
-
-              <button class="pv-close" type="button" aria-label="Close showcase and show all projects"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
-            </div>
-            <div class="work-info">
-              <div class="work-main">
-                <div class="work-meta"><div class="pv-logo"><span class="logo-mask logo-af" style="--s:.7" role="img" aria-label="Authentic Feet"></span></div><span class="soon-badge"><i aria-hidden="true"></i>Under maintenance</span></div>
-                <h3>Authentic Feet Omnichannel</h3>
-                <p class="work-desc">One journey across store and online.</p>
-                <ul class="work-tags"><li class="t-orange">Retail</li><li class="t-blue">VTEX IO</li><li class="t-indigo">Omnichannel</li><li class="t-teal">Mobile</li></ul>
-                <p class="card-note" role="note"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 3.5a4 4 0 0 0-4.9 5.1L3.2 13a1.8 1.8 0 0 0 2.5 2.5l4.4-4.4a4 4 0 0 0 5.1-4.9l-2.4 2.4-2-.5-.5-2z"/></svg><span><b>Under maintenance.</b> This content will be updated soon.</span></p>
-              </div>
-              <div class="work-side">
-                <div class="work-cta"><button class="btn-case btn-notify" type="button" data-notify="Authentic Feet Omnichannel">Notify me<svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
               </div>
             </div>
           </article>
@@ -6233,9 +6197,7 @@ html.bp-vt::view-transition-new(root) { animation: bpReveal 0.95s cubic-bezier(0
   var CASES = [
     { title: "Cr&eacute;dito Pessoal &middot; digio &times; Uber Conta", label: "Case 02", live: true, href: "/uber", img: "assets/video/uber-poster.jpg", vid: "assets/uber/uber-conta.mp4", g: ["#CFF0E4", "#BFE3F7"], tags: ["Banking", "Fintech", "Mobile"], desc: "Fast cashout and a mobile-first app." },
     { title: "Filters &middot; Authentic Feet, Artwalk, magicfeet", label: "Case 03", live: true, href: "/filters", img: "assets/filters/cover.jpg", vid: "", g: ["#FADADD", "#E4D4F4"], tags: ["Retail", "Filters", "UX"], desc: "One filter experience across three footwear brands, on desktop and mobile." },
-    { title: "Onboarding and Acquisition", label: "Case 04", img: "", vid: "", g: ["#CFF0E4", "#BFE3F7"], tags: ["Onboarding", "Login", "Acquisition"], desc: "Login and sign-up with fewer steps and clearer feedback." },
     { title: "Black Friday 2026 PLP", label: "Case 05", live: true, href: "#case/black-friday", img: "assets/video/bf-artwalk-poster.jpg", vid: "assets/video/bf-artwalk-v2.mp4", g: ["#FCEFB4", "#FADADD"], tags: ["Campaign", "Landing page", "CRO"], desc: "A Nike story that ends at the shelf." },
-    { title: "Nike Categories LP", label: "Case 06", img: "assets/next/categories.jpg", vid: "", g: ["#E4D4F4", "#CFF0E4"], tags: ["Landing page", "Categories", "VTEX IO"], desc: "A category page that guides shoppers to the right product, fast." }
   ];
   /* The row and the billboard only offer cases that can be opened now. The rest is one honest line: under maintenance, with a way to be told. */
   var SOON = CASES.filter(function (p) { return !p.live; }).length;
@@ -6945,9 +6907,7 @@ html.bp-vt::view-transition-new(root) { animation: bpReveal 0.95s cubic-bezier(0
     { title: "Redesign website &middot; magicfeet", label: "Case 01", live: true, href: "#case/magicfeet", img: "assets/video/poster.jpg", vid: "assets/video/case.mp4", g: ["#FCEFB4", "#FADADD"], tags: ["Retail", "VTEX IO", "CRO"], desc: "New layout for the main pages." },
     { title: "Cr&eacute;dito Pessoal &middot; digio &times; Uber Conta", label: "Case 02", live: true, href: "/uber", img: "assets/video/uber-poster.jpg", vid: "assets/uber/uber-conta.mp4", g: ["#CFF0E4", "#BFE3F7"], tags: ["Banking", "Fintech", "Mobile"], desc: "Fast cashout and a mobile-first app." },
     { title: "Filters &middot; Authentic Feet, Artwalk, magicfeet", label: "Case 03", live: true, href: "/filters", img: "assets/filters/cover.jpg", vid: "", g: ["#FADADD", "#E4D4F4"], tags: ["Retail", "Filters", "UX"], desc: "One filter experience across three footwear brands, on desktop and mobile." },
-    { title: "Onboarding and Acquisition", label: "Case 04", img: "", vid: "", g: ["#CFF0E4", "#BFE3F7"], tags: ["Onboarding", "Login", "Acquisition"], desc: "Login and sign-up with fewer steps and clearer feedback." },
     { title: "Black Friday 2026 PLP", label: "Case 05", live: true, href: "#case/black-friday", img: "assets/video/bf-artwalk-poster.jpg", vid: "assets/video/bf-artwalk-v2.mp4", g: ["#FCEFB4", "#FADADD"], tags: ["Campaign", "Landing page", "CRO"], desc: "A Nike story that ends at the shelf." },
-    { title: "Nike Categories LP", label: "Case 06", img: "assets/next/categories.jpg", vid: "", g: ["#E4D4F4", "#CFF0E4"], tags: ["Landing page", "Categories", "VTEX IO"], desc: "A category page that guides shoppers to the right product, fast." }
   ];
   /* The row and the billboard only offer cases that can be opened now. The rest is one honest line: under maintenance, with a way to be told. */
   var SOON = CASES.filter(function (p) { return !p.live; }).length;
