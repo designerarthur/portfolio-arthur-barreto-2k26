@@ -2859,9 +2859,9 @@ button.mm-row { cursor: pointer; }
       .bb .bb-row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 32px 0 8px; }
       .bb .bb-row-head h3 { margin: 0; font-size: 1.5rem; line-height: 2rem; font-weight: 600; }
       .bb .bb-row-head span { font-size: 0.8125rem; line-height: 1.25rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-muted); }
-      .bb .bb-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 16px 0 40px; list-style: none; }
+      .bb .bb-row { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; margin: 0; padding: 16px 0 40px; list-style: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent 100%); mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent 100%); }
       .bb .bb-row::-webkit-scrollbar { display: none; }
-      .bb .bb-row > li { min-width: 0; }
+      .bb .bb-row > li { flex: 0 0 min(288px, 72vw); scroll-snap-align: start; }
       .bb.bb-js .bb-row > li { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity 0.8s var(--ease), transform 1s var(--bb-spring); }
       .bb.bb-js .bb-row.is-in > li { opacity: 1; transform: none; }
       .bb.bb-js .bb-row.is-in > li:nth-child(2) { transition-delay: 0.08s; }
@@ -2939,20 +2939,18 @@ button.mm-row { cursor: pointer; }
         .bb .bb-copy { padding: 96px 0 40px; max-width: none; }
         .bb .bb-cta { flex-direction: column; width: 100%; }
         .bb .bb-btn { width: 100%; }
-        .bb .bb-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-        .bb .bb-tcap { left: 12px; right: 12px; bottom: 10px; }
-        .bb .bb-tcap b { font-size: 0.875rem; line-height: 1.25rem; }
-        .bb .bb-tcap small { font-size: 0.6875rem; letter-spacing: 0.06em; }
+        .bb .bb-row { margin-inline: calc(50% - 50vw); padding-inline: 16px; scroll-padding-inline: 16px; -webkit-mask-image: none; mask-image: none; }
       }
       @media (max-width: 480px) {
         .bb .bb-copy h2 { font-size: clamp(2.25rem, 11vw, 2.75rem); }
         .bb .bb-desc { font-size: 1rem; line-height: 1.5rem; }
         .bb .bb-row-head h3 { font-size: 1.25rem; line-height: 1.75rem; }
+        .bb .bb-row > li { flex-basis: 78vw; }
       }
       @media (max-width: 360px) {
         .bb .bb-eyebrow { letter-spacing: 0.1em; }
         .bb .bb-btn { padding: 0 16px; }
-        .bb .bb-row { gap: 8px; }
+        .bb .bb-row { gap: 12px; }
       }
       @media (prefers-reduced-motion: reduce) { .bb .bb-img { transform: none !important; } .bb .bb-copy, .bb .bb-copy > *, .bb .bb-row > li { opacity: 1 !important; transform: none !important; transition: none !important; } .bb a.bb-tile:hover { transform: none; } }
     </style>
@@ -2984,8 +2982,8 @@ button.mm-row { cursor: pointer; }
         <ul class="bb-row" id="bb-row" aria-label="Featured cases">
           <li><a class="bb-tile" href="#case/black-friday"><img src="assets/video/bf-artwalk-poster.jpg" alt="" loading="lazy" decoding="async"><span class="bb-tbadge">Featured</span><span class="bb-tcap"><b>Black Friday 2026 PLP</b><small>Artwalk</small></span></a></li>
           <li><a class="bb-tile" href="/uber"><img src="assets/video/uber-poster.jpg" alt="" loading="lazy" decoding="async"><span class="bb-tcap"><b>Uber Conta</b><small>Banking · 2023</small></span></a></li>
-          <li><a class="bb-tile" href="/filters"><img src="assets/next/filters.jpg" alt="" loading="lazy" decoding="async"><span class="bb-tcap"><b>Filters</b><small>Retail · 2026</small></span></a></li>
-          <li><a class="bb-tile" href="#case/magicfeet"><img src="assets/next/categories.jpg" alt="" loading="lazy" decoding="async"><span class="bb-tcap"><b>Home magicfeet</b><small>Retail · 2026</small></span></a></li>
+          <li><a class="bb-tile" href="/filters"><img src="assets/next/filters.jpg" alt="" loading="lazy" decoding="async"><span class="bb-tcap"><b>Filters</b><small>Retail · 2026</small></span></a></li></li>
+          <li><div class="bb-tile is-soon" aria-label="Nike Categories LP, coming soon"><img src="assets/next/categories.jpg" alt="" loading="lazy" decoding="async"><span class="bb-tlock" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></span><span class="bb-tcap"><b>Nike Categories LP</b><small>Soon</small></span></div></li>
           
         </ul>
       </div>
